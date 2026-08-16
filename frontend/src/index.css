@@ -1,0 +1,198 @@
+/* Global styles — Sprint 2 adds mobile responsive layout (US-16) */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f4f6f9;
+  color: #1a1a1a;
+}
+
+/* ── LAYOUT ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+  background: #1f4e79;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  min-height: 52px;
+}
+.navbar .brand {
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  text-decoration: none;
+}
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a, .nav-links button {
+  color: white;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+.nav-links a:hover, .nav-links button:hover { background: rgba(255,255,255,0.15); }
+
+/* Hamburger — hidden on desktop */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+/* ── MOBILE RESPONSIVE (US-16) ── */
+@media (max-width: 640px) {
+  .hamburger { display: block; }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    position: absolute;
+    top: 52px; left: 0; right: 0;
+    background: #1f4e79;
+    padding: 8px 0;
+    z-index: 100;
+    gap: 0;
+  }
+  .nav-links.nav-open { display: flex; }
+  .nav-links a, .nav-links button {
+    width: 100%;
+    padding: 10px 20px;
+    text-align: left;
+    border-radius: 0;
+  }
+
+  .container { padding: 14px 10px; }
+
+  /* Stack two-column layouts on mobile */
+  .two-col { flex-direction: column !important; }
+
+  table { font-size: 13px; }
+  table th, table td { padding: 6px 4px !important; }
+}
+
+/* ── CARDS ── */
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.09);
+}
+
+/* ── BUTTONS ── */
+.btn {
+  background: #2e75b6;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn:hover    { background: #1f4e79; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-secondary { background: #e0e0e0; color: #1a1a1a; }
+.btn-secondary:hover { background: #c8c8c8; }
+.btn-danger { background: #c0392b; }
+.btn-danger:hover { background: #96281b; }
+
+/* ── FORMS ── */
+input, select, textarea {
+  width: 100%;
+  padding: 9px;
+  margin-top: 4px;
+  margin-bottom: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+label { font-weight: 600; font-size: 14px; }
+
+/* ── FEEDBACK ── */
+.error-text   { color: #c0392b; margin-bottom: 12px; }
+.success-text { color: #1e7e34; }
+
+/* ── QUIZ ATTEMPT ── */
+.option-row {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.option-row:hover    { background: #f0f7ff; }
+.option-row.selected { border-color: #2e75b6; background: #e8f4fd; }
+.option-row.correct  { border-color: #1e7e34; background: #d4edda; }
+.option-row.incorrect{ border-color: #c0392b; background: #f8d7da; }
+.timer { font-weight: bold; color: #c0392b; font-size: 16px; }
+
+/* ── BADGES ── */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e8f4fd;
+  color: #1f4e79;
+  margin-right: 4px;
+}
+
+/* ── TABS ── */
+.tab-btn {
+  padding: 8px 18px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+  margin-right: 4px;
+  font-size: 14px;
+}
+.tab-btn.active  { background: #1f4e79; color: white; font-weight: bold; }
+.tab-btn.inactive{ background: #e0e0e0; color: #333; }
+
+/* ── SIMPLE TABLE ── */
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.simple-table th {
+  background: #2e75b6;
+  color: white;
+  padding: 8px;
+  text-align: left;
+}
+.simple-table td { padding: 8px; }
+.simple-table tr:nth-child(even) td { background: #f4f6f9; }
+
+/* ── PROGRESS BAR ── */
+.progress-bar-bg {
+  flex: 1;
+  background: #e0e0e0;
+  border-radius: 4px;
+  height: 18px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s;
+}
